@@ -144,7 +144,7 @@ function siteLinks(site) {
 }
 
 // auth holds only the public URL and publishable key; secret keys never leave the server
-app.get('/api/status', (req, res) => res.json({ ai: hasKey(), contact: process.env.CONTACT_EMAIL || null, contactUrl: config.contactUrl || null, spend: spend(), password: Boolean(DEMO_PASSWORD), storage: storageKind, agenticorg: agenticOrgReady,
+app.get('/api/status', (req, res) => res.json({ ai: hasKey(), contact: process.env.CONTACT_EMAIL || null, contactUrl: config.contactUrl || null, spend: spend(), password: Boolean(DEMO_PASSWORD), storage: storageKind, chatSecret: Boolean(config.chatSecret), agenticorg: agenticOrgReady,
   payments: paymentsReady ? { upiId: payConfig.upiId, payee: payConfig.payee, amount: payConfig.amount, credits: payConfig.credits, free: payConfig.free } : null }));
 app.get('/api/sites', needPassword, async (req, res) => res.json(await listSites()));
 
