@@ -10,7 +10,8 @@ import { chatTurn } from './lib/agent.js';
 import { llmsTxt } from './lib/knowledge.js';
 import { sendToAgenticOrg, agenticOrgReady } from './lib/agenticorg.js';
 import { createPreviewApp } from './lib/proxy.js';
-import { hasKey } from './lib/gemini.js';
+import { hasKey, hasGemini } from './lib/gemini.js';
+import { hasClaude } from './lib/claude.js';
 import { rateLimiter, cleanText } from './lib/guardrails.js';
 import { spend } from './lib/budget.js';
 import { track, usageStats, authConfig, userFrom, recentHandoffs, registeredUsers } from './lib/usage.js';
@@ -144,7 +145,7 @@ function siteLinks(site) {
 }
 
 // auth holds only the public URL and publishable key; secret keys never leave the server
-app.get('/api/status', (req, res) => res.json({ ai: hasKey(), contact: process.env.CONTACT_EMAIL || null, contactUrl: config.contactUrl || null, spend: spend(), password: Boolean(DEMO_PASSWORD), storage: storageKind, chatSecret: Boolean(config.chatSecret), agenticorg: agenticOrgReady,
+app.get('/api/status', (req, res) => res.json({ ai: hasKey(), aiProviders: { gemini: hasGemini(), claude: hasClaude() }, contact: process.env.CONTACT_EMAIL || null, contactUrl: config.contactUrl || null, spend: spend(), password: Boolean(DEMO_PASSWORD), storage: storageKind, chatSecret: Boolean(config.chatSecret), agenticorg: agenticOrgReady,
   payments: paymentsReady ? { upiId: payConfig.upiId, payee: payConfig.payee, amount: payConfig.amount, credits: payConfig.credits, free: payConfig.free } : null }));
 app.get('/api/sites', needPassword, async (req, res) => res.json(await listSites()));
 
